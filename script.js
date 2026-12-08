@@ -67,13 +67,21 @@ function renderCourses(){
   });
 }
 
+
 function enroll(id){
   let my = JSON.parse(localStorage.getItem("myCourses")) || [];
-  const course = courses.find(c=>c.id===id);
+  const course = courses.find(c => c.id === id);
+
+  if (my.some(c => c.id === id)) {
+    alert("You are already enrolled in this course!");
+    return;
+  }
+
   my.push(course);
   localStorage.setItem("myCourses", JSON.stringify(my));
   alert("Course added to My Learning");
 }
+
 
 function renderMyCourses(){
   const container = document.getElementById("myCourses");
