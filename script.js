@@ -56,7 +56,7 @@ function renderCourses(){
   courses.forEach(c=>{
     container.innerHTML += `
       <div class="course">
-        <img src="${c.img}">
+        <img src="${c.img}" alt="${c.name}">
         <div class="course-content">
           <h3>${c.name}</h3>
           <p>${c.desc}</p>
