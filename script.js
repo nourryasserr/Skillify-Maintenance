@@ -83,11 +83,24 @@ function enroll(id){
 }
 
 
+
 function renderMyCourses(){
   const container = document.getElementById("myCourses");
   if(!container) return;
 
   let my = JSON.parse(localStorage.getItem("myCourses")) || [];
+
+  if (my.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <h3>No courses yet!</h3>
+        <p>You haven't enrolled in any courses yet.</p>
+        <a href="courses.html" class="primary-btn">Explore Courses</a>
+      </div>
+    `;
+    return;
+  }
+
   my.forEach(c=>{
     container.innerHTML += `
       <div class="course">
@@ -100,6 +113,7 @@ function renderMyCourses(){
     `;
   });
 }
+
 
 renderCourses();
 renderMyCourses();
