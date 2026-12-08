@@ -67,9 +67,18 @@ function renderCourses(){
   });
 }
 
+function getMyCourses() {
+  try {
+    const my = JSON.parse(localStorage.getItem("myCourses"));
+    return Array.isArray(my) ? my : [];
+  } catch (error) {
+    console.error("Error reading saved courses:", error);
+    return [];
+  }
+}
 
 function enroll(id){
-  let my = JSON.parse(localStorage.getItem("myCourses")) || [];
+  let my = getMyCourses();
   const course = courses.find(c => c.id === id);
 
   if (my.some(c => c.id === id)) {
@@ -88,7 +97,7 @@ function renderMyCourses(){
   const container = document.getElementById("myCourses");
   if(!container) return;
 
-  let my = JSON.parse(localStorage.getItem("myCourses")) || [];
+  let my = getMyCourses();
 
   if (my.length === 0) {
     container.innerHTML = `
@@ -104,7 +113,7 @@ function renderMyCourses(){
   my.forEach(c=>{
     container.innerHTML += `
       <div class="course">
-        <img src="${c.img}">
+        <img src="${c.img}" alt="${c.name}">
         <div class="course-content">
           <h3>${c.name}</h3>
           <p>${c.desc}</p>
