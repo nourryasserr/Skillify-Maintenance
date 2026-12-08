@@ -117,3 +117,29 @@ function renderMyCourses(){
 
 renderCourses();
 renderMyCourses();
+
+
+const loginForm = document.getElementById("loginForm");
+
+if (loginForm) {
+  loginForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("loginMessage");
+
+    if (email === "" || password === "") {
+      message.textContent = "Please enter your email and password.";
+      message.style.color = "red";
+      return;
+    }
+
+   message.textContent = "Login successful! Redirecting...";
+message.style.color = "green";
+
+setTimeout(() => {
+  window.location.href = "index.html";
+}, 1000);
+  });
+}
