@@ -1,0 +1,131 @@
+*{
+  /* margin:0; */
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+  background:#f7f9fc;
+}
+
+/* NAVBAR */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:22px 80px;
+  background:white;
+  box-shadow:0 4px 25px rgba(0,0,0,0.05);
+}
+
+.logo{
+  font-size:24px;
+  font-weight:700;
+  color:#4f46e5;
+}
+
+.nav-links a{
+  margin-left:25px;
+  text-decoration:none;
+  color:#333;
+  font-weight:500;
+  transition:0.3s;
+}
+
+.nav-links a:hover{
+  color:#4f46e5;
+}
+
+.login-btn{
+  background:white;
+  padding:8px 16px;
+  border-radius:8px;
+  border:1px solid #ddd;
+}
+
+/* HERO */
+.hero{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:100px 80px;
+}
+
+.hero-text{
+  max-width:500px;
+}
+
+.hero-text h1{
+  font-size:44px;
+  margin-bottom:20px;
+}
+
+.hero-text p{
+  margin-bottom:25px;
+  color:#555;
+}
+
+.hero img{
+  width:520px;
+  border-radius:20px;
+}
+
+/* BUTTON */
+.primary-btn{
+  background:#4f46e5;
+  color:white;
+  padding:12px 22px;
+  border-radius:8px;
+  text-decoration:none;
+  border:none;
+  cursor:pointer;
+}
+
+/* COURSES */
+.courses-container{
+  padding:60px 80px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:30px;
+}
+
+.course{
+  background:white;
+  border-radius:16px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.05);
+  overflow:hidden;
+}
+
+.course img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+}
+
+.course-content{
+  padding:20px;
+}
+
+.course h3{
+  margin-bottom:10px;
+}
+
+/* LOGIN */
+.login-page{
+  background:#0b1d2a;
+}
+
+.login-box{
+  width:350px;
+  margin:120px auto;
+  background:white;
+  padding:40px;
+  border-radius:16px;
+}
+
+.login-box input{
+  width:100%;
+  padding:12px;
+  margin-bottom:15px;
+}
